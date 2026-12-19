@@ -1,0 +1,62 @@
+{
+  "title": "OpenAI API Deprecation Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "repoUrl": {
+      "title": "Public GitHub Repository URL",
+      "type": "string",
+      "description": "Optional public GitHub repository URL to scan (e.g. https://github.com/owner/repo or https://github.com/owner/repo/tree/main). Provide this, snippets, or both.",
+      "editor": "textfield",
+      "prefill": "https://github.com/openai/openai-cookbook"
+    },
+    "branch": {
+      "title": "Git Branch (optional)",
+      "type": "string",
+      "description": "Branch, tag, or commit SHA to scan. Defaults to the repository's default branch.",
+      "editor": "textfield"
+    },
+    "githubToken": {
+      "title": "GitHub Token (optional)",
+      "type": "string",
+      "description": "Optional fine-grained GitHub token for higher API rate limits or private repos you own. Never logged or stored in output.",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "maxFiles": {
+      "title": "Max Files to Scan",
+      "type": "integer",
+      "description": "Maximum number of source/config files to fetch and scan from a GitHub repository.",
+      "default": 150,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "snippets": {
+      "title": "Inline Code / Config / n8n Workflow Snippets",
+      "type": "array",
+      "description": "Optional list of inline files to audit without calling GitHub. Each item should be an object with 'path' (string) and 'content' (string).",
+      "editor": "json",
+      "default": []
+    },
+    "daysAhead": {
+      "title": "Filter by Days Until Shutdown (0 = all)",
+      "type": "integer",
+      "description": "Only return findings shutting down within this many days (includes already shut down items). Set to 0 to include all known deprecations.",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 730
+    },
+    "includeAlreadyShutdown": {
+      "title": "Include Already Shut Down Models & Endpoints",
+      "type": "boolean",
+      "description": "Include items whose shutdown date has already passed (e.g., Dec 11 gpt-5/o3, Dec 15 fine-tuning API, Dec 1 gpt-image-1.5).",
+      "default": true
+    },
+    "referenceDate": {
+      "title": "Reference Date (YYYY-MM-DD, optional)",
+      "type": "string",
+      "description": "Optional ISO date used to calculate daysUntilShutdown and status. Defaults to today (UTC).",
+      "editor": "textfield"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "openai-deprecation-auditor",
+  "title": "OpenAI API Deprecation Auditor (2026–2027)",
+  "description": "Scan any public GitHub repo or code/n8n workflow snippets for retiring OpenAI API models and endpoints (Jan 6 tts-1, Jan 14 gpt-4o/gpt-4.1, Jan 20 realtime/audio, Feb 26 whisper-1 & /v1/audio/translations) and get a prioritized JSON + Markdown migration checklist.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "categories": [
+    "DEVELOPER_TOOLS",
+    "AI",
+    "AUTOMATION"
+  ]
+}
