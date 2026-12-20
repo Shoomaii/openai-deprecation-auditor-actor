@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from typing import List, Optional, Tuple
-from urllib.parse import urlparse
+from urllib.parse import quote, unquote, urlsplit
 
 import httpx
 
@@ -34,7 +34,7 @@ def parse_github_repo_url(repo_url: str, branch_override: Optional[str] = None) 
     if cleaned.startswith("git@github.com:"):
         cleaned = "https://github.com/" + cleaned.split("git@github.com:", 1)[1]
 
-    parsed = urlparse(cleaned)
+    parsed = urlsplit(cleaned)
     if parsed.netloc.lower() not in {"github.com", "www.github.com"}:
         raise ValueError(f"Expected a github.com URL, got: {repo_url}")
 
@@ -47,7 +47,7 @@ def parse_github_repo_url(repo_url: str, branch_override: Optional[str] = None) 
     branch = branch_override.strip() if branch_override and branch_override.strip() else None
 
     if not branch and len(parts) >= 4 and parts[2] == "tree":
-        branch = "/".join(parts[3:])
+        branch = unquote("/".join(parts[3:]))
 
     return owner, repo, branch
 
@@ -99,8 +99,10 @@ async def fetch_github_repo_files(
             meta_resp.raise_for_status()
             resolved_branch = meta_resp.json().get("default_branch", "main")
 
+        # Git refs and tree paths are literal names. Preserve directory separators.
+        encoded_branch = quote(resolved_branch, safe="/")
         tree_resp = await client.get(
-            f"https://api.github.com/repos/{owner}/{repo}/git/trees/{resolved_branch}",
+            f"https://api.github.com/repos/{owner}/{repo}/git/trees/{encoded_branch}",
             params={"recursive": "1"},
         )
         tree_resp.raise_for_status()
@@ -126,7 +128,10 @@ async def fetch_github_repo_files(
         sem = asyncio.Semaphore(10)
 
         async def _download(file_path: str) -> Optional[Tuple[str, str]]:
-            raw_url = f"https://raw.githubusercontent.com/{owner}/{repo}/{resolved_branch}/{file_path}"
+            raw_url = (
+                f"https://raw.githubusercontent.com/{owner}/{repo}/{encoded_branch}/"
+                f"{quote(file_path, safe='/')}"
+            )
             async with sem:
                 try:
                     resp = await client.get(raw_url)
