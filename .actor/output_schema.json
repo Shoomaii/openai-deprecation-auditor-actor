@@ -1,0 +1,26 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "OpenAI API Deprecation Auditor output",
+  "description": "Audit summary JSON (OUTPUT), prioritized Markdown migration checklist (REPORT.md), and per-finding dataset rows for retiring OpenAI API models and endpoints.",
+  "type": "object",
+  "properties": {
+    "output": {
+      "type": "string",
+      "title": "Audit report (JSON)",
+      "description": "Full structured JSON audit report stored in the default Key-Value Store under the OUTPUT key.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    },
+    "reportMarkdown": {
+      "type": "string",
+      "title": "Migration checklist (Markdown)",
+      "description": "Prioritized Markdown migration checklist stored in the default Key-Value Store under the REPORT.md key.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/REPORT.md"
+    },
+    "findings": {
+      "type": "string",
+      "title": "Findings dataset",
+      "description": "Default dataset containing one row per retiring OpenAI API model or endpoint finding (or a single summary row when none are found).",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
